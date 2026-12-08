@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b42">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="30th Card Check">
+  <meta name="description" content="A pocket checklist for the Pokémon TCG: 30th Celebration gallery.">
+  <title>30th Celebration Card Checklist</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <style>
+    :root{color-scheme:dark;--navy:#101b42;--navy2:#16275a;--gold:#ffd35b;--ink:#fff9e9;--muted:#bac4e4;--blue:#6bbdff;--green:#5ee0ad;--line:rgba(255,255,255,.13)}
+    *{box-sizing:border-box}html{background:var(--navy);scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -10%,#284c92 0,transparent 42%),linear-gradient(180deg,#101b42,#0c1330 65%,#101b42);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+    button,input{font:inherit}button{color:inherit}header{max-width:1180px;margin:auto;padding:20px 16px 12px}.topline{display:flex;align-items:center;gap:12px}.app-icon{width:52px;height:52px;border-radius:15px;box-shadow:0 5px 18px #0007}.titles{min-width:0;flex:1}h1{font-size:clamp(19px,4vw,27px);line-height:1.1;margin:0 0 4px;letter-spacing:-.035em}.subtitle{margin:0;color:var(--muted);font-size:13px}.backup{border:1px solid #fff4;background:#ffffff10;border-radius:13px;padding:10px 11px;min-height:44px;font-weight:700;font-size:13px;white-space:nowrap}.backup:active,.filter:active,.install:active{transform:scale(.97)}
+    .summary{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center}.count{font-weight:800;font-size:15px}.count strong{color:var(--gold);font-size:22px}.micro{color:var(--muted);font-size:12px}.progress{height:8px;border-radius:20px;background:#ffffff20;overflow:hidden;grid-column:1/-1}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#39d5ef,#60e4a5,#ffd35b);border-radius:inherit;transition:width .2s}
+    .tools{max-width:1180px;margin:0 auto;padding:0 16px 14px;display:flex;gap:9px;align-items:center}.search{height:44px;min-width:0;flex:1;border:1px solid var(--line);border-radius:13px;background:#07112d99;color:var(--ink);padding:0 13px;outline:none}.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6bbdff30}.filters{display:flex;gap:6px}.filter{height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#ffffff0c;font-size:12px;font-weight:750;white-space:nowrap}.filter.active{background:var(--gold);color:#222b49;border-color:var(--gold)}
+    main{max-width:1180px;margin:0 auto;padding:2px 16px 42px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.2vw,12px)}.card{position:relative;display:block;padding:0;border:0;background:transparent;border-radius:clamp(7px,1.2vw,13px);aspect-ratio:0.704;cursor:pointer;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 12px #0005;transition:transform .12s,box-shadow .15s}.card:active{transform:scale(.97)}.card img{display:block;width:100%;height:100%;object-fit:cover;background:linear-gradient(145deg,#253d76,#111934);color:#fff;font-size:12px}.card::after{content:"";position:absolute;inset:0;border:1px solid #fff3;border-radius:inherit;pointer-events:none}.card.owned{box-shadow:0 0 0 2px var(--green),0 0 20px #42e1ad4d}.card.owned img{filter:brightness(.6) saturate(.8)}.check{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#07132a48}.owned .check{display:flex}.check span{width:clamp(31px,7vw,62px);height:clamp(31px,7vw,62px);display:grid;place-items:center;border-radius:50%;background:#30d697e8;color:#062c27;border:3px solid white;font-size:clamp(22px,5vw,42px);font-weight:950;line-height:1;text-shadow:0 1px #fff}.number{position:absolute;left:4px;bottom:4px;padding:3px 6px;border-radius:7px;background:#07132ad9;color:white;font-weight:800;font-size:clamp(9px,1.35vw,12px);letter-spacing:.03em}.card[hidden]{display:none}.empty{display:none;text-align:center;color:var(--muted);padding:50px 10px}.empty.show{display:block}.source{padding:25px 0 5px;color:#aab6d9;font-size:11px;text-align:center}.source a{color:#c2dfff}
+    .install{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;border:1px solid #fff5;border-radius:16px;padding:11px 15px;color:#142149;background:linear-gradient(135deg,#ffe27b,#ffbc35);font-weight:850;box-shadow:0 7px 24px #0008}.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#f6f2df;color:#172044;padding:10px 15px;border-radius:12px;font-size:13px;font-weight:700;z-index:5;transition:.2s;box-shadow:0 5px 20px #0006}.toast.show{opacity:1;transform:translate(-50%,0)}#restoreFile{display:none}
+    @media(max-width:560px){header{padding:14px 10px 10px}.app-icon{width:44px;height:44px;border-radius:13px}.subtitle{font-size:11px}.backup{padding:9px 10px;font-size:12px}.tools{padding:0 10px 12px;display:grid;grid-template-columns:1fr;gap:8px}.search{width:100%}.filters{display:grid;grid-template-columns:repeat(3,1fr)}.filter{padding:0 4px;height:39px;font-size:11px}main{padding:2px 10px 35px}.grid{gap:5px}.number{left:3px;bottom:3px;padding:2px 4px}.install{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:13px;padding:10px 13px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topline">
+      <img class="app-icon" src="icon-192.png" alt="">
+      <div class="titles"><h1>30th Celebration</h1><p class="subtitle">Tap a card to mark it in your collection</p></div>
+      <button class="backup" id="backup" type="button" aria-label="Back up or restore collection">⇧ Backup</button>
+    </div>
+    <div class="summary"><div class="count"><strong id="ownedCount">0</strong> <span id="countLabel">of 158 cards owned</span></div><div class="micro" id="percent">0% complete</div><div class="progress" role="progressbar" aria-label="Collection progress" aria-valuemin="0" aria-valuemax="158" aria-valuenow="0"><span id="bar"></span></div></div>
+  </header>
+  <section class="tools" aria-label="Find cards">
+    <input id="search" class="search" type="search" inputmode="numeric" placeholder="Find a card number…" aria-label="Find card number">
+    <div class="filters" role="group" aria-label="Show cards"><button class="filter active" data-filter="all" type="button">All <span>158</span></button><button class="filter" data-filter="missing" type="button">Missing <span>158</span></button><button class="filter" data-filter="owned" type="button">Owned <span>0</span></button></div>
+  </section>
+  <main><div id="grid" class="grid" aria-label="Cards in gallery order"></div><div id="empty" class="empty">No cards match that search.</div><footer class="source">Card art and ordering from the <a href="https://tcg.pokemon.com/en-us/galleries/30th-celebration/" target="_blank" rel="noopener">official Pokémon TCG 30th Celebration gallery</a>.</footer></main>
+  <button id="install" class="install" type="button" hidden>＋ Add to Home Screen</button>
+  <input id="restoreFile" type="file" accept="application/json,.json">
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    (()=>{
+      const TOTAL=158, KEY='thirtieth-celebration-owned-v1';
+      const imageBase='https://dz3we2x72f7ol.cloudfront.net/expansions/30th-celebration/en-us/2M6P_EN_';
+      const owned=new Set(JSON.parse(localStorage.getItem(KEY)||'[]').map(Number));
+      const grid=document.querySelector('#grid'),bar=document.querySelector('#bar'),ownedCount=document.querySelector('#ownedCount'),countLabel=document.querySelector('#countLabel'),percent=document.querySelector('#percent'),progress=document.querySelector('.progress'),filters=[...document.querySelectorAll('.filter')],search=document.querySelector('#search'),empty=document.querySelector('#empty'),toast=document.querySelector('#toast');
+      let filter='all',toastTimer;
+      const pad=n=>String(n).padStart(3,'0');
+      for(let n=1;n<=TOTAL;n++){
+        const card=document.createElement('button');card.type='button';card.className='card';card.dataset.number=String(n);card.setAttribute('aria-pressed','false');card.setAttribute('aria-label',`${pad(n)}${n===1?' Exeggcute':n===158?' Mew ex':''}, not owned`);card.title=`${pad(n)}${n===1?' · Exeggcute':n===158?' · Mew ex':''}`;
+        const img=document.createElement('img');img.src=`${imageBase}${n}.png`;img.alt=`Card ${pad(n)}${n===1?' — Exeggcute':n===158?' — Mew ex':''}`;img.loading=n<=10?'eager':'lazy';img.decoding='async';img.fetchPriority=n<=5?'high':'auto';
+        const mark=document.createElement('span');mark.className='check';mark.setAttribute('aria-hidden','true');mark.innerHTML='<span>✓</span>';
+        const number=document.createElement('span');number.className='number';number.textContent=pad(n);
+        card.append(img,mark,number);card.addEventListener('click',()=>toggle(n,card));grid.append(card);
+      }
+      function save(){localStorage.setItem(KEY,JSON.stringify([...owned].sort((a,b)=>a-b)));}
+      function toggle(n,card){if(owned.has(n))owned.delete(n);else owned.add(n);save();updateCard(card,n);updateSummary();applyView();}
+      function updateCard(card,n){const isOwned=owned.has(n);card.classList.toggle('owned',isOwned);card.setAttribute('aria-pressed',String(isOwned));card.setAttribute('aria-label',`${pad(n)}${n===1?' Exeggcute':n===158?' Mew ex':''}, ${isOwned?'owned':'not owned'}`);}
+      function updateSummary(){const count=owned.size,pct=Math.round(count/TOTAL*100);ownedCount.textContent=count;countLabel.textContent=`of ${TOTAL} cards owned`;percent.textContent=`${pct}% complete`;bar.style.width=`${pct}%`;progress.setAttribute('aria-valuenow',String(count));document.querySelector('[data-filter="all"] span').textContent=TOTAL;document.querySelector('[data-filter="missing"] span').textContent=TOTAL-count;document.querySelector('[data-filter="owned"] span').textContent=count;}
+      function applyView(){const q=search.value.trim().replace(/^#/,''),term=q.replace(/^0+/,'');let visible=0;for(const card of grid.children){const n=Number(card.dataset.number),shownByFilter=filter==='all'||(filter==='owned'?owned.has(n):!owned.has(n)),shownBySearch=!q||String(n)===term||pad(n)===q;card.hidden=!(shownByFilter&&shownBySearch);if(!card.hidden)visible++;}empty.classList.toggle('show',visible===0);}
+      filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.toggle('active',b===btn));filter=btn.dataset.filter;applyView();}));search.addEventListener('input',applyView);
+      function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2300);}
+      document.querySelector('#backup').addEventListener('click',()=>{const choice=confirm('OK = download a backup of your checked cards. Cancel = restore from a backup file.');if(choice){const blob=new Blob([JSON.stringify({set:'30th-celebration',owned:[...owned].sort((a,b)=>a-b)},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='30th-celebration-cards.json';a.click();URL.revokeObjectURL(a.href);say('Collection backup downloaded.');}else document.querySelector('#restoreFile').click();});
+      document.querySelector('#restoreFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const list=Array.isArray(data)?data:data.owned;if(!Array.isArray(list))throw 0;owned.clear();list.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=TOTAL).forEach(n=>owned.add(n));save();for(const card of grid.children)updateCard(card,Number(card.dataset.number));updateSummary();applyView();say('Collection restored.');}catch{say('That backup file could not be read.');}e.target.value='';});
+      for(const card of grid.children)updateCard(card,Number(card.dataset.number));updateSummary();
+      let deferredPrompt;const install=document.querySelector('#install');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;install.hidden=false;});install.addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;install.hidden=true;}else say('In Safari, use Share → Add to Home Screen.');});window.addEventListener('appinstalled',()=>{install.hidden=true;say('Added to your home screen.');});
+      if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    })();
+  </script>
+</body>
+</html>
